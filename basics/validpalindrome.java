@@ -18,3 +18,21 @@ class validpalindrome {
 		System.out.println(ob.isPalindrome(s));
 	}
 }
+//using 2 pointers:
+class Solution {
+    public boolean isPalindrome(String s) {
+        s = s.toLowerCase().replaceAll("[^a-z0-9]", "");
+        int i=0;
+        int j=s.length()-1;
+        while(i<j){
+            char ch1 = s.charAt(i);
+            char ch2 = s.charAt(j);
+            if(ch1 != ch2)
+                return false;
+            else
+                i++;
+                j--;
+        }
+        return true;
+    }
+}
